@@ -55,6 +55,13 @@ def load_url(url: str) -> str:
     except Exception as e:
         raise ValueError(f"Failed to fetch URL '{url}': {e}")
 
+    mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    if mime and not (mime.startswith("text/") or mime in ("application/xhtml+xml", "application/xml")):
+        raise ValueError(
+            f"URL '{url}' returned '{mime}', not a text page. "
+            "Download the file and analyze it by path."
+        )
+
     soup = BeautifulSoup(response.text, "html.parser")
 
     # Remove script, style, nav, header, footer
