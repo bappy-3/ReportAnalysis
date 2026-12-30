@@ -247,6 +247,25 @@ result.entities.entities         # {"PERSON": [...], "ORGANIZATION": [...], ...}
 
 ---
 
+## Troubleshooting
+
+### Offline or firewalled machines
+
+NLTK data is downloaded on first use. To fetch it ahead of time, run this once while online:
+
+```bash
+python -m nltk.downloader vader_lexicon punkt punkt_tab stopwords words \
+    averaged_perceptron_tagger averaged_perceptron_tagger_eng \
+    maxent_ne_chunker maxent_ne_chunker_tab
+```
+
+### Supported files
+
+Text files, `.pdf` and `.docx` are supported. Legacy `.doc` files are not: save them as `.docx`.
+Scanned PDFs contain images rather than text, so run OCR on them first.
+
+---
+
 ## Dependencies
 
 **Installed with the core package:**
