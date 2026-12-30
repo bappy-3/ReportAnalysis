@@ -39,6 +39,13 @@ from report_analysis.core.comparison import ComparisonResult, compare_reports
 ALL_MODULES = ["stats", "language", "sentiment", "readability", "keywords", "summary", "entities"]
 
 
+def _looks_like_missing_file(source: str) -> bool:
+    """Tell a mistyped file path apart from raw report text."""
+    if "\n" in source or not source.lower().endswith((".txt", ".md", ".pdf", ".docx", ".doc")):
+        return False
+    return " " not in source or ("/" in source or "\\" in source) and len(source) < 260
+
+
 @dataclass
 class AnalysisResult:
     """
@@ -149,6 +156,9 @@ class ReportAnalyzer:
             else:
                 from report_analysis.loaders.text_loader import load_text
                 return load_text(source)
+
+        if _looks_like_missing_file(source):
+            raise FileNotFoundError(f"Report file not found: {source}")
 
         # Raw text string
         return source
