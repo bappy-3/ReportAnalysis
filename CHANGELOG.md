@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- CLI exports from stdin or a URL use `analysis.<ext>` instead of `analysis_analysis.<ext>` (#27).
+
 ### Added
 - Offline PDF and DOCX loader tests cover ordered extraction, empty documents,
   missing paths and helpful errors for missing optional dependencies (#32).
