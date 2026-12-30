@@ -102,8 +102,9 @@ def analyze(source, url, include, summary_sentences, top_keywords, export_format
         if export_format:
             import os
             if not output:
-                base = os.path.splitext(os.path.basename(source))[0] if source != "-" else "analysis"
-                output = f"{base}_analysis.{export_format}"
+                base = (f"{os.path.splitext(os.path.basename(source))[0]}_analysis"
+                        if source != "-" and not url else "analysis")
+                output = f"{base}.{export_format}"
             saved = result.export(output)
             if console:
                 console.print(f"[green]✓ Exported results to:[/green] {saved}")

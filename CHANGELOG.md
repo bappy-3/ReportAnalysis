@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- CLI exports from stdin or a URL use `analysis.<ext>` instead of `analysis_analysis.<ext>` (#27).
+
 ---
 
 ## [1.1.0] — 2026-12-30
