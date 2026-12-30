@@ -85,7 +85,8 @@ def compute_stats(text: str) -> StatsResult:
     char_count = len(text)
     char_no_spaces = len(text.replace(" ", "").replace("\n", "").replace("\t", ""))
 
-    words = re.findall(r'\b[a-zA-Z]+\b', text)
+    # Letters from any alphabet, keeping contractions such as "don't" whole
+    words = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", text)
     word_count = len(words)
     unique_words = set(w.lower() for w in words)
     unique_word_count = len(unique_words)
