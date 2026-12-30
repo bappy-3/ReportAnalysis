@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [1.1.1] — 2026-12-30
+
 ### Fixed
+- Decimals and common abbreviations no longer split sentences (#25)
+- Text inside DOCX tables is now read (#26)
+- Named entity failures now raise a `RuntimeWarning` instead of passing silently (#28)
 - CLI exports from stdin or a URL use `analysis.<ext>` instead of `analysis_analysis.<ext>` (#27).
 
 ### Added
