@@ -20,6 +20,9 @@ def _print_plain(result: "AnalysisResult") -> None:
     print("  REPORT ANALYSIS RESULTS")
     print("=" * 60)
 
+    for warning in result.warnings:
+        print(f"Warning: {warning}")
+
     if result.stats:
         s = result.stats
         print(f"\n[TEXT STATISTICS]")
@@ -90,6 +93,9 @@ def show_results(result: "AnalysisResult") -> None:
         console.print()
         console.rule("[bold cyan]Report Analysis Results[/bold cyan]")
         console.print()
+
+        for warning in result.warnings:
+            console.print(Text(f"Warning: {warning}", style="yellow"))
 
         # ── Stats + Language ──────────────────────────────────────────
         if result.stats or result.language:

@@ -173,6 +173,8 @@ Runs the analysis pipeline and returns an `AnalysisResult` object.
 
 **Available modules:** `"stats"`, `"language"`, `"sentiment"`, `"readability"`, `"keywords"`, `"summary"`, `"entities"`
 
+Sentiment, readability, keywords, summaries and named entities assume English. If language detection identifies non-English text while one of these modules is requested, results are retained with an `AnalysisResult.warnings` message. Warnings appear in the terminal and JSON, CSV and HTML exports. English or unknown language results do not trigger this warning; unknown detection does not establish that the text is English. Statistics-only analysis does not run language detection. The optional `langdetect` dependency improves detection; without it, many non-English inputs remain unknown.
+
 ### `AnalysisResult` — Fields
 
 | Field | Type | Description |
@@ -184,6 +186,7 @@ Runs the analysis pipeline and returns an `AnalysisResult` object.
 | `.summary` | `SummaryResult` | Extractive summary as sentence list |
 | `.entities` | `EntitiesResult` | Named entities grouped by type |
 | `.language` | `LanguageResult` | ISO language code and human-readable name |
+| `.warnings` | `list[str]` | Limitations of the requested analysis |
 
 ### `AnalysisResult` — Methods
 
