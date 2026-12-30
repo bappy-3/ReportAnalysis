@@ -32,7 +32,7 @@ def export_csv(result: "AnalysisResult", output_path: str) -> str:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["Metric", "Value"])
-        writer.writerows(rows)
+        writer.writerows([(name, _safe_cell(value)) for name, value in rows])
     return str(path.resolve())
 
 
@@ -42,6 +42,13 @@ def export_html(result: "AnalysisResult", output_path: str) -> str:
     path = Path(output_path)
     path.write_text(html, encoding="utf-8")
     return str(path.resolve())
+
+
+def _safe_cell(value):
+    """Stop spreadsheet apps from running report text as a formula."""
+    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
 
 
 def _result_to_dict(result: "AnalysisResult") -> dict:
