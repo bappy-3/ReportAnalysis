@@ -52,7 +52,7 @@ full = [
 dev = [
     "ReportAnalysis[full]",
     "pytest>=7.0",
-    "pytest-cov>=4.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.4",
     "build",
     "twine",
