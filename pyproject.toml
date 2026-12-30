@@ -1,3 +1,86 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ReportAnalysis"
+dynamic = ["version"]
+description = "A Python package for analyzing reports: sentiment, readability, keywords, summaries, NER, and more."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Al Mustafiz Bappy", email = "almustafizbappy@gmail.com" }]
+keywords = [
+    "nlp", "text analysis", "report analysis", "sentiment", "readability",
+    "keywords", "summarization", "ner", "pdf", "docx",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = [
+    "nltk>=3.7",
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+full = [
+    "textblob>=0.17",
+    "scikit-learn>=1.0",
+    "rake-nltk>=1.0",
+    "langdetect>=1.0",
+    "pdfplumber>=0.9",
+    "python-docx>=0.8",
+    "requests>=2.28",
+    "beautifulsoup4>=4.11",
+]
+dev = [
+    "ReportAnalysis[full]",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage = "https://github.com/bappy-3/ReportAnalysis"
+Documentation = "https://github.com/bappy-3/ReportAnalysis#readme"
+Changelog = "https://github.com/bappy-3/ReportAnalysis/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/bappy-3/ReportAnalysis/issues"
+Website = "https://almustafizbappy.zerodevs.com/"
+
+[project.scripts]
+report-analysis = "report_analysis.cli:main"
+
+[tool.hatch.version]
+path = "src/report_analysis/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/report_analysis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+# Errors only (syntax errors, undefined names). Widen once the code is cleaned up.
+select = ["E9", "F63", "F7", "F82"]

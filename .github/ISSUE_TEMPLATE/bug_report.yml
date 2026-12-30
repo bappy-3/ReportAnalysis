@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the full error message. Remove any confidential report content.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: A short code snippet or CLI command
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect?
+  - type: input
+    attributes:
+      label: ReportAnalysis version, Python version and OS
+    validations:
+      required: true

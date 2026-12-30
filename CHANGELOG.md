@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Security
+- HTML export now escapes text taken from the analyzed report
+
+### Changed
+- Moved to a `src/` layout; packaging consolidated in `pyproject.toml` (hatchling)
+
+### Added
+- Contributing guide, code of conduct, security policy and docs
+- GitHub CI, release workflow, issue and pull request templates
+- `py.typed` marker
+
+---
+
 ## [1.0.0] — 2026-03-05
 
 ### Added
