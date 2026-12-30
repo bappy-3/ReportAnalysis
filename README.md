@@ -1,5 +1,6 @@
 # ReportAnalysis
 
+[![CI](https://github.com/bappy-3/ReportAnalysis/actions/workflows/ci.yml/badge.svg)](https://github.com/bappy-3/ReportAnalysis/actions/workflows/ci.yml)
 [![PyPI version](https://badge.fury.io/py/ReportAnalysis.svg)](https://badge.fury.io/py/ReportAnalysis)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -264,28 +265,15 @@ result.entities.entities         # {"PERSON": [...], "ORGANIZATION": [...], ...}
 
 ---
 
-## Running Tests
+## Contributing
 
-```bash
-# Install development dependencies
-pip install -e ".[dev]"
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and the branch model.
 
-# Download required NLTK data
-python -c "import nltk; nltk.download(['vader_lexicon', 'punkt', 'punkt_tab', 'averaged_perceptron_tagger', 'averaged_perceptron_tagger_eng', 'maxent_ne_chunker', 'words'])"
-
-# Run the full test suite
-pytest tests/ -v
-```
-
----
-
-## Publishing to PyPI
-
-```bash
-pip install build twine
-python -m build
-twine upload dist/*
-```
+- [Architecture](docs/architecture.md)
+- [Releasing](docs/releasing.md)
+- [Changelog](CHANGELOG.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
 
 ---
 

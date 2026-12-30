@@ -34,3 +34,12 @@ Thumbs.db
 
 # Distribution
 *.tar.gz
+
+# Tooling
+.ruff_cache/
+.mypy_cache/
+coverage.xml
+
+# Secrets
+.env
+.pypirc

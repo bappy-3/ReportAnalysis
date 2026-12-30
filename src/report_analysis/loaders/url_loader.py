@@ -6,6 +6,8 @@ Fetches a web page and extracts its visible text content.
 
 from __future__ import annotations
 
+from report_analysis._version import __version__
+
 
 def load_url(url: str) -> str:
     """
@@ -44,7 +46,7 @@ def load_url(url: str) -> str:
     try:
         headers = {
             "User-Agent": (
-                "Mozilla/5.0 (compatible; ReportAnalysis/1.0; "
+                f"Mozilla/5.0 (compatible; ReportAnalysis/{__version__}; "
                 "+https://github.com/bappy-3/ReportAnalysis)"
             )
         }
