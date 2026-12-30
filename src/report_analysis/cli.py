@@ -119,24 +119,28 @@ def analyze(source, url, include, summary_sentences, top_keywords, export_format
 
 
 @main.command()
-@click.argument("source1")
-@click.argument("source2")
+@click.argument("sources", nargs=-1)
 @click.option("--url1", default="", help="First report from URL.")
 @click.option("--url2", default="", help="Second report from URL.")
-def compare(source1, source2, url1, url2):
+def compare(sources, url1, url2):
     """
     Compare two reports and show similarity analysis.
 
     \b
     Examples:
       report-analysis compare q1_report.pdf q2_report.pdf
+      report-analysis compare q1_report.pdf --url2 https://example.com/q2
     """
     from report_analysis import ReportAnalyzer
 
     console = _get_console()
 
-    ra1 = ReportAnalyzer(url=url1) if url1 else ReportAnalyzer(source1)
-    ra2 = ReportAnalyzer(url=url2) if url2 else ReportAnalyzer(source2)
+    remaining = list(sources)
+    if len(remaining) != (not url1) + (not url2):
+        raise click.UsageError("Give two reports, each as a file path or with --url1 / --url2.")
+
+    ra1 = ReportAnalyzer(url=url1) if url1 else ReportAnalyzer(remaining.pop(0))
+    ra2 = ReportAnalyzer(url=url2) if url2 else ReportAnalyzer(remaining.pop(0))
 
     try:
         if console:
@@ -175,7 +179,7 @@ def compare(source1, source2, url1, url2):
 
 
 @main.command()
-@click.argument("source")
+@click.argument("source", required=False)
 @click.option("--sentences", "-s", default=5, show_default=True,
               help="Number of sentences to include in the summary.")
 @click.option("--url", "-u", default="", help="Summarize text from a URL.")
@@ -189,6 +193,9 @@ def summarize(source, sentences, url):
       report-analysis summarize --url https://example.com/report -s 3
     """
     from report_analysis import ReportAnalyzer
+
+    if bool(source) == bool(url):
+        raise click.UsageError("Give either a SOURCE or --url.")
 
     console = _get_console()
     ra = ReportAnalyzer(url=url) if url else ReportAnalyzer(source)
