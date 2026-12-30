@@ -184,6 +184,12 @@ class ReportAnalyzer:
             >>> print(result.sentiment.label)
         """
         modules = set(include) if include else set(ALL_MODULES)
+        unknown = modules - set(ALL_MODULES)
+        if unknown:
+            raise ValueError(
+                f"Unknown module(s): {', '.join(sorted(unknown))}. "
+                f"Choose from: {', '.join(ALL_MODULES)}"
+            )
         text = self.text
 
         result = AnalysisResult(text=text)
