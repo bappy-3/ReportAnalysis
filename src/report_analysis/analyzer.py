@@ -22,7 +22,7 @@ Usage:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional
 
 from report_analysis.core.sentiment import SentimentResult, analyze_sentiment
@@ -37,6 +37,13 @@ from report_analysis.core.comparison import ComparisonResult, compare_reports
 
 # All available analysis modules
 ALL_MODULES = ["stats", "language", "sentiment", "readability", "keywords", "summary", "entities"]
+
+
+def _looks_like_missing_file(source: str) -> bool:
+    """Tell a mistyped file path apart from raw report text."""
+    if "\n" in source or not source.lower().endswith((".txt", ".md", ".pdf", ".docx", ".doc")):
+        return False
+    return " " not in source or ("/" in source or "\\" in source) and len(source) < 260
 
 
 @dataclass
@@ -150,6 +157,9 @@ class ReportAnalyzer:
                 from report_analysis.loaders.text_loader import load_text
                 return load_text(source)
 
+        if _looks_like_missing_file(source):
+            raise FileNotFoundError(f"Report file not found: {source}")
+
         # Raw text string
         return source
 
@@ -184,6 +194,12 @@ class ReportAnalyzer:
             >>> print(result.sentiment.label)
         """
         modules = set(include) if include else set(ALL_MODULES)
+        unknown = modules - set(ALL_MODULES)
+        if unknown:
+            raise ValueError(
+                f"Unknown module(s): {', '.join(sorted(unknown))}. "
+                f"Choose from: {', '.join(ALL_MODULES)}"
+            )
         text = self.text
 
         result = AnalysisResult(text=text)

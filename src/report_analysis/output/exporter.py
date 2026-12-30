@@ -32,7 +32,7 @@ def export_csv(result: "AnalysisResult", output_path: str) -> str:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["Metric", "Value"])
-        writer.writerows(rows)
+        writer.writerows([(name, _safe_cell(value)) for name, value in rows])
     return str(path.resolve())
 
 
@@ -42,6 +42,13 @@ def export_html(result: "AnalysisResult", output_path: str) -> str:
     path = Path(output_path)
     path.write_text(html, encoding="utf-8")
     return str(path.resolve())
+
+
+def _safe_cell(value):
+    """Stop spreadsheet apps from running report text as a formula."""
+    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
 
 
 def _result_to_dict(result: "AnalysisResult") -> dict:
@@ -91,6 +98,8 @@ def _result_to_flat_rows(result: "AnalysisResult") -> list:
             ("Flesch Reading Ease", round(r.flesch_reading_ease, 2)),
             ("Flesch-Kincaid Grade", round(r.flesch_kincaid_grade, 2)),
             ("Gunning Fog", round(r.gunning_fog, 2)),
+            ("SMOG Index", round(r.smog_index, 2)),
+            ("Automated Readability Index", round(r.automated_readability_index, 2)),
             ("Reading Ease Label", r.reading_ease_label),
             ("Grade Level", r.grade_level),
         ]
@@ -99,6 +108,9 @@ def _result_to_flat_rows(result: "AnalysisResult") -> list:
         rows.append(("Top Keywords", top_kws))
     if result.summary:
         rows.append(("Summary", result.summary.text[:500]))
+    if result.entities:
+        for entity_type, names in result.entities.entities.items():
+            rows.append((f"Entities: {entity_type}", ", ".join(names)))
     return rows
 
 

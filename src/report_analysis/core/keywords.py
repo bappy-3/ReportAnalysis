@@ -133,6 +133,9 @@ def extract_keywords(text: str, top_n: int = 20) -> KeywordsResult:
         >>> result.top_keywords[:3]
         ['revenue', 'quarterly', 'markets']
     """
+    if top_n < 1:
+        raise ValueError("top_n must be at least 1")
+
     return KeywordsResult(
         tfidf_keywords=_tfidf_keywords(text, top_n),
         rake_phrases=_rake_phrases(text, top_n),

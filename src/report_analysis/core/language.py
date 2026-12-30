@@ -40,7 +40,7 @@ class LanguageResult:
         return {
             "code": self.code,
             "name": self.name,
-            "confidence": round(self.confidence, 4) if self.confidence else None,
+            "confidence": round(self.confidence, 4) if self.confidence is not None else None,
         }
 
 
@@ -64,7 +64,9 @@ def detect_language(text: str) -> LanguageResult:
         return LanguageResult(code="unknown", name="Unknown")
 
     try:
-        from langdetect import detect, detect_langs
+        from langdetect import DetectorFactory, detect, detect_langs
+
+        DetectorFactory.seed = 0  # same text, same answer
         code = detect(text)
         # Get probabilities
         probs = detect_langs(text)
