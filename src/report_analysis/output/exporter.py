@@ -91,6 +91,8 @@ def _result_to_flat_rows(result: "AnalysisResult") -> list:
             ("Flesch Reading Ease", round(r.flesch_reading_ease, 2)),
             ("Flesch-Kincaid Grade", round(r.flesch_kincaid_grade, 2)),
             ("Gunning Fog", round(r.gunning_fog, 2)),
+            ("SMOG Index", round(r.smog_index, 2)),
+            ("Automated Readability Index", round(r.automated_readability_index, 2)),
             ("Reading Ease Label", r.reading_ease_label),
             ("Grade Level", r.grade_level),
         ]
@@ -99,6 +101,9 @@ def _result_to_flat_rows(result: "AnalysisResult") -> list:
         rows.append(("Top Keywords", top_kws))
     if result.summary:
         rows.append(("Summary", result.summary.text[:500]))
+    if result.entities:
+        for entity_type, names in result.entities.entities.items():
+            rows.append((f"Entities: {entity_type}", ", ".join(names)))
     return rows
 
 
