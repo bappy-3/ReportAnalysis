@@ -1,7 +1,7 @@
 """
 DOCX loader using python-docx.
 
-Extracts all paragraph text from a .docx Word document.
+Extracts paragraph and table text from a .docx Word document, in document order.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ def load_docx(path: str) -> str:
         path: Absolute or relative path to the .docx file.
 
     Returns:
-        Extracted text content from all paragraphs.
+        Text of all paragraphs and tables. Table cells are separated by " | ".
 
     Raises:
         FileNotFoundError: If the file doesn't exist.
@@ -39,5 +39,25 @@ def load_docx(path: str) -> str:
         )
 
     doc = Document(path)
-    paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
-    return "\n\n".join(paragraphs)
+    return "\n\n".join(_blocks(doc.element.body))
+
+
+def _blocks(element):
+    """Yield the text of each paragraph and table directly inside an XML element."""
+    from docx.oxml.ns import qn
+    from docx.text.paragraph import Paragraph
+
+    for child in element.iterchildren():
+        if child.tag == qn("w:p"):
+            text = Paragraph(child, None).text
+            if text.strip():
+                yield text
+        elif child.tag == qn("w:tbl"):
+            rows = []
+            for row in child.tr_lst:
+                cells = (" ".join(_blocks(cell)) for cell in row.tc_lst)
+                line = " | ".join(cell for cell in cells if cell)
+                if line:
+                    rows.append(line)
+            if rows:
+                yield "\n".join(rows)
