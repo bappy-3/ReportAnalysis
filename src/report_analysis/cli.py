@@ -202,9 +202,10 @@ def summarize(source, sentences, url):
 
         if result.summary:
             if console:
+                from rich.markup import escape
                 from rich.panel import Panel
                 text = "\n\n".join(
-                    f"[bold cyan]{i}.[/bold cyan] {s}"
+                    f"[bold cyan]{i}.[/bold cyan] {escape(s)}"
                     for i, s in enumerate(result.summary.sentences, 1)
                 )
                 console.print(Panel(text, title=f"[bold]Summary ({sentences} sentences)[/bold]",

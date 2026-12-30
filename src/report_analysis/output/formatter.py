@@ -83,6 +83,7 @@ def show_results(result: "AnalysisResult") -> None:
         from rich.columns import Columns
         from rich import box
         from rich.text import Text
+        from rich.markup import escape
 
         console = Console()
 
@@ -155,12 +156,12 @@ def show_results(result: "AnalysisResult") -> None:
             kw_table = Table("Rank", "Keyword", "Score", box=box.ROUNDED,
                              border_style="dim", header_style="bold magenta")
             for i, (kw, score) in enumerate(result.keywords.tfidf_keywords[:15], 1):
-                kw_table.add_row(str(i), kw, f"{score:.4f}")
+                kw_table.add_row(str(i), escape(kw), f"{score:.4f}")
 
             ph_table = Table("Rank", "Keyphrase", "Score", box=box.ROUNDED,
                              border_style="dim", header_style="bold magenta")
             for i, (ph, score) in enumerate(result.keywords.rake_phrases[:10], 1):
-                ph_table.add_row(str(i), ph, f"{score:.1f}")
+                ph_table.add_row(str(i), escape(ph), f"{score:.1f}")
 
             console.print(Panel(Columns([kw_table, ph_table]),
                                 title="[bold]Keywords & Phrases[/bold]",
@@ -170,7 +171,7 @@ def show_results(result: "AnalysisResult") -> None:
         if result.summary and result.summary.sentences:
             summary_text = ""
             for i, sent in enumerate(result.summary.sentences, 1):
-                summary_text += f"[bold cyan]{i}.[/bold cyan] {sent}\n\n"
+                summary_text += f"[bold cyan]{i}.[/bold cyan] {escape(sent)}\n\n"
             reduction = f"({result.summary.reduction_ratio:.0%} reduction from {result.summary.num_sentences_original} sentences)"
             console.print(Panel(summary_text.strip(),
                                 title=f"[bold]Summary {reduction}[/bold]",
@@ -181,7 +182,7 @@ def show_results(result: "AnalysisResult") -> None:
             ent_table = Table("Type", "Entities", box=box.ROUNDED,
                               border_style="dim", header_style="bold yellow")
             for etype, names in result.entities.entities.items():
-                ent_table.add_row(etype, ", ".join(names[:8]))
+                ent_table.add_row(etype, escape(", ".join(names[:8])))
             console.print(Panel(ent_table, title="[bold]Named Entities[/bold]",
                                 border_style="yellow"))
 
