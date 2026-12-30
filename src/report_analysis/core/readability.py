@@ -17,6 +17,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from report_analysis.core.sentences import split_sentences
+
 
 @dataclass
 class ReadabilityResult:
@@ -55,9 +57,8 @@ def _count_syllables(word: str) -> int:
 
 
 def _count_sentences(text: str) -> int:
-    """Count sentences using punctuation heuristic."""
-    sentences = re.split(r'[.!?]+', text)
-    return max(1, len([s for s in sentences if s.strip()]))
+    """Count sentences."""
+    return max(1, len(split_sentences(text)))
 
 
 def _get_words(text: str) -> list[str]:

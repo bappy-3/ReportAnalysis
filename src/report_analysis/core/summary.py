@@ -12,6 +12,8 @@ import re
 from dataclasses import dataclass, field
 from typing import List
 
+from report_analysis.core.sentences import split_sentences
+
 
 @dataclass
 class SummaryResult:
@@ -35,9 +37,8 @@ class SummaryResult:
 
 
 def _split_sentences(text: str) -> List[str]:
-    """Split text into sentences using regex."""
-    raw = re.split(r'(?<=[.!?])\s+', text.strip())
-    return [s.strip() for s in raw if len(s.strip()) > 10]
+    """Split text into sentences, dropping very short fragments."""
+    return [s.strip() for s in split_sentences(text) if len(s.strip()) > 10]
 
 
 def _word_freq(text: str) -> dict:

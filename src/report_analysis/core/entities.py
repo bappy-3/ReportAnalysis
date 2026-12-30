@@ -7,11 +7,12 @@ Uses NLTK's ne_chunk with averaged_perceptron_tagger to find:
   - GPE — geopolitical entities (countries, cities)
   - FACILITY, LOCATION, DATE, TIME, MONEY, PERCENT, etc.
 
-Falls back gracefully if NLTK data is not yet downloaded.
+Returns an empty result with a RuntimeWarning if NLTK data is unavailable.
 """
 
 from __future__ import annotations
 
+import warnings
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Dict, List
@@ -102,12 +103,19 @@ def extract_entities(text: str) -> EntitiesResult:
                         entity_type = subtree.label()
                         if entity_name not in entities[entity_type]:
                             entities[entity_type].append(entity_name)
+            except LookupError:
+                raise  # missing data affects every sentence
             except Exception:
                 continue
 
         return EntitiesResult(entities=dict(entities))
 
-    except Exception:
+    except Exception as error:
+        warnings.warn(
+            f"Named entity recognition failed, so no entities are reported. {error}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         return EntitiesResult(entities={})
 
 

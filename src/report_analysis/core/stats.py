@@ -15,6 +15,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from report_analysis.core.sentences import split_sentences
+
 
 @dataclass
 class StatsResult:
@@ -91,8 +93,7 @@ def compute_stats(text: str) -> StatsResult:
     unique_words = set(w.lower() for w in words)
     unique_word_count = len(unique_words)
 
-    sentences = re.split(r'[.!?]+', text)
-    sentence_count = max(1, len([s for s in sentences if s.strip()]))
+    sentence_count = max(1, len(split_sentences(text)))
 
     paragraphs = [p for p in text.split('\n\n') if p.strip()]
     paragraph_count = max(1, len(paragraphs))
