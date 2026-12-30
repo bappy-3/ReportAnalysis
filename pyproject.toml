@@ -34,7 +34,7 @@ classifiers = [
 ]
 dependencies = [
     "nltk>=3.7",
-    "click>=8.0",
+    "click>=8.5.1",
     "rich>=13.0",
 ]
 
