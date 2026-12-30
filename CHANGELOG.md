@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+---
+
+## [1.1.0] — 2026-12-30
+
 ### Security
 - CSV export now stops report text from running as a spreadsheet formula
 - HTML export now escapes text taken from the analyzed report
