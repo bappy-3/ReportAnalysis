@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Offline PDF and DOCX loader tests cover ordered extraction, empty documents,
+  missing paths and helpful errors for missing optional dependencies (#32).
+
 ---
 
 ## [1.1.0] — 2026-12-30
