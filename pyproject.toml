@@ -47,7 +47,7 @@ full = [
     "pdfplumber>=0.9",
     "python-docx>=0.8",
     "requests>=2.28",
-    "beautifulsoup4>=4.11",
+    "beautifulsoup4>=4.15.0",
 ]
 dev = [
     "ReportAnalysis[full]",
