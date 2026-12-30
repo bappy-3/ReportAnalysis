@@ -10,17 +10,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Security
+- CSV export now stops report text from running as a spreadsheet formula
 - HTML export now escapes text taken from the analyzed report
 
 ### Fixed
+- CLI `compare` and `summarize` work with URLs alone
+- Unknown module names raise `ValueError` instead of being ignored
+- A missing report file raises `FileNotFoundError` instead of being analyzed as text
+- Text in square brackets is shown literally in terminal output
+- URLs that return non-text content, such as PDFs, are rejected with a clear message
+- Accented words and contractions count as single words
+- Zero or negative summary and keyword counts raise `ValueError`
+- Language detection gives the same result every run and keeps a confidence of 0.0
+- Comparison words are ranked by frequency instead of alphabetically
 - Download `maxent_ne_chunker_tab`, needed for named entities on newer NLTK versions
 - Download `stopwords`, needed for RAKE keyphrases
 - Legacy `.doc` files now fail with a clear message
 
 ### Changed
+- Removed unused imports; lint now checks for them
 - Moved to a `src/` layout; packaging consolidated in `pyproject.toml` (hatchling)
 
 ### Added
+- SMOG, ARI and named entities in CSV export
+- README notes on supported files and offline NLTK setup
 - Contributing guide, code of conduct, security policy and docs
 - GitHub CI, release workflow, issue and pull request templates
 - `py.typed` marker
