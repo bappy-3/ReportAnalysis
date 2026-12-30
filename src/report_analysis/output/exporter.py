@@ -70,6 +70,8 @@ def _result_to_dict(result: "AnalysisResult") -> dict:
         data["summary"] = result.summary.to_dict()
     if result.entities:
         data["entities"] = result.entities.to_dict()
+    if result.warnings:
+        data["warnings"] = list(result.warnings)
     return data
 
 
@@ -111,6 +113,7 @@ def _result_to_flat_rows(result: "AnalysisResult") -> list:
     if result.entities:
         for entity_type, names in result.entities.entities.items():
             rows.append((f"Entities: {entity_type}", ", ".join(names)))
+    rows.extend(("Warning", warning) for warning in result.warnings)
     return rows
 
 
@@ -132,6 +135,11 @@ def _build_html(result: "AnalysisResult") -> str:
         return f"<table><thead><tr><th>{headers[0]}</th><th>{headers[1]}</th></tr></thead><tbody>{rows_html}</tbody></table>"
 
     sections_html = ""
+
+    if result.warnings:
+        sections_html += section("Analysis warnings", "<ul>" + "".join(
+            f"<li>{escape(warning)}</li>" for warning in result.warnings
+        ) + "</ul>")
 
     if result.stats:
         s = result.stats

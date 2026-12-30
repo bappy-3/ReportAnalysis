@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Analysis warns when detected non-English text is used with English-dependent modules, including terminal and exported reports (#31).
+
 ---
 
 ## [1.1.1] — 2026-12-30

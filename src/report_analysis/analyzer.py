@@ -22,7 +22,7 @@ Usage:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List, Optional
 
 from report_analysis.core.sentiment import SentimentResult, analyze_sentiment
@@ -37,6 +37,7 @@ from report_analysis.core.comparison import ComparisonResult, compare_reports
 
 # All available analysis modules
 ALL_MODULES = ["stats", "language", "sentiment", "readability", "keywords", "summary", "entities"]
+_ENGLISH_MODULES = {"sentiment", "readability", "keywords", "summary", "entities"}
 
 
 def _looks_like_missing_file(source: str) -> bool:
@@ -60,6 +61,7 @@ class AnalysisResult:
         keywords: Extracted keywords and keyphrases.
         summary: Extractive summary.
         entities: Named entities (people, orgs, locations).
+        warnings: Limitations of the requested analysis.
     """
     text: str = ""
     stats: Optional[StatsResult] = None
@@ -69,6 +71,7 @@ class AnalysisResult:
     keywords: Optional[KeywordsResult] = None
     summary: Optional[SummaryResult] = None
     entities: Optional[EntitiesResult] = None
+    warnings: List[str] = field(default_factory=list)
 
     def show(self) -> None:
         """Print a rich formatted report to the terminal."""
@@ -207,8 +210,16 @@ class ReportAnalyzer:
         if "stats" in modules:
             result.stats = compute_stats(text)
 
-        if "language" in modules:
-            result.language = detect_language(text)
+        english_modules = modules & _ENGLISH_MODULES
+        if "language" in modules or english_modules:
+            language = detect_language(text)
+            if "language" in modules:
+                result.language = language
+            if english_modules and language.code.lower() not in {"en", "unknown", ""}:
+                result.warnings.append(
+                    f"These modules assume English and may be unreliable for detected language "
+                    f"'{language.code}': {', '.join(sorted(english_modules))}."
+                )
 
         if "sentiment" in modules:
             result.sentiment = analyze_sentiment(text)
