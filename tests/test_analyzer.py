@@ -42,6 +42,13 @@ def test_summary_sentences():
     assert len(result.summary.sentences) <= 2
 
 
+def test_legacy_doc_is_rejected(tmp_path):
+    path = tmp_path / "report.doc"
+    path.write_bytes(b"not a docx file")
+    with pytest.raises(ValueError, match="docx"):
+        ReportAnalyzer(str(path)).analyze()
+
+
 def test_compare_with():
     ra1 = ReportAnalyzer("Revenue grew by 30% this quarter.")
     ra2 = ReportAnalyzer("Revenue increased significantly in Q2.")

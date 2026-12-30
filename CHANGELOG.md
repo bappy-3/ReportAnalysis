@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Security
 - HTML export now escapes text taken from the analyzed report
 
+### Fixed
+- Download `maxent_ne_chunker_tab`, needed for named entities on newer NLTK versions
+- Download `stopwords`, needed for RAKE keyphrases
+- Legacy `.doc` files now fail with a clear message
+
 ### Changed
 - Moved to a `src/` layout; packaging consolidated in `pyproject.toml` (hatchling)
 

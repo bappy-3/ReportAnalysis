@@ -139,7 +139,11 @@ class ReportAnalyzer:
             if ext == ".pdf":
                 from report_analysis.loaders.pdf_loader import load_pdf
                 return load_pdf(source)
-            elif ext in (".docx", ".doc"):
+            elif ext == ".doc":
+                raise ValueError(
+                    "Legacy .doc files are not supported. Save the file as .docx and try again."
+                )
+            elif ext == ".docx":
                 from report_analysis.loaders.docx_loader import load_docx
                 return load_docx(source)
             else:

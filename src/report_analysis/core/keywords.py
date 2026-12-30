@@ -87,10 +87,25 @@ def _fallback_frequency_keywords(text: str, top_n: int = 20) -> List[Tuple[str, 
     return [(w, c / total) for w, c in freq.most_common(top_n)]
 
 
+def _ensure_nltk_data():
+    """Download the NLTK data RAKE needs, if not already present."""
+    import nltk
+    for path, name in [
+        ("corpora/stopwords", "stopwords"),
+        ("tokenizers/punkt", "punkt"),
+        ("tokenizers/punkt_tab", "punkt_tab"),
+    ]:
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            nltk.download(name, quiet=True)
+
+
 def _rake_phrases(text: str, top_n: int = 20) -> List[Tuple[str, float]]:
     """Extract keyphrases using RAKE algorithm."""
     try:
         from rake_nltk import Rake
+        _ensure_nltk_data()
         r = Rake()
         r.extract_keywords_from_text(text)
         ranked = r.get_ranked_phrases_with_scores()
