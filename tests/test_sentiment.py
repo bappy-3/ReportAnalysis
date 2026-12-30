@@ -1,5 +1,4 @@
 """Tests for sentiment analysis module."""
-import pytest
 from report_analysis.core.sentiment import analyze_sentiment
 
 POSITIVE_TEXT = "The quarterly results exceeded all expectations. Revenue soared and profits hit record highs."

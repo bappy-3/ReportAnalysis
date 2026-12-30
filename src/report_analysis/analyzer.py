@@ -22,7 +22,7 @@ Usage:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional
 
 from report_analysis.core.sentiment import SentimentResult, analyze_sentiment

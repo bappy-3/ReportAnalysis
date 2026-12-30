@@ -1,5 +1,4 @@
 """Tests for readability analysis module."""
-import pytest
 from report_analysis.core.readability import analyze_readability
 
 SIMPLE_TEXT = "The cat sat on the mat. The dog ran fast."

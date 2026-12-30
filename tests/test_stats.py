@@ -1,5 +1,4 @@
 """Tests for text statistics module."""
-import pytest
 from report_analysis.core.stats import compute_stats
 
 TEXT = "Hello world. This is a test. The quick brown fox jumps over the lazy dog."
