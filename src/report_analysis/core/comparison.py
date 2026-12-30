@@ -67,13 +67,15 @@ def compare_reports(text1: str, text2: str) -> ComparisonResult:
         'Somewhat Similar'
     """
     import re
+    from collections import Counter
 
-    def get_significant_words(text: str) -> set:
+    def get_significant_words(text: str) -> Counter:
         words = re.findall(r'\b[a-zA-Z]{3,}\b', text.lower())
-        return {w for w in words if w not in STOPWORDS}
+        return Counter(w for w in words if w not in STOPWORDS)
 
-    words1 = get_significant_words(text1)
-    words2 = get_significant_words(text2)
+    counts1 = get_significant_words(text1)
+    counts2 = get_significant_words(text2)
+    words1, words2 = set(counts1), set(counts2)
 
     # Try cosine via sklearn
     similarity = None
@@ -92,9 +94,12 @@ def compare_reports(text1: str, text2: str) -> ComparisonResult:
         intersection = len(words1 & words2)
         similarity = intersection / union if union else 0.0
 
-    common = sorted(words1 & words2)
-    unique1 = sorted(words1 - words2)
-    unique2 = sorted(words2 - words1)
+    def ranked(words: set, counts: Counter) -> list:
+        return sorted(words, key=lambda w: (-counts[w], w))
+
+    common = ranked(words1 & words2, counts1 + counts2)
+    unique1 = ranked(words1 - words2, counts1)
+    unique2 = ranked(words2 - words1, counts2)
 
     return ComparisonResult(
         similarity_score=similarity,
