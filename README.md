@@ -15,7 +15,7 @@ Drop in any report — as a text string, PDF, Word document (.docx), or URL — 
 
 | Feature | Description |
 |---|---|
-| Sentiment Analysis | VADER + TextBlob ensemble with confidence scoring |
+| Sentiment Analysis | Mean per-sentence VADER scores with confidence; optional TextBlob polarity and subjectivity |
 | Readability Scores | Flesch, Gunning Fog, SMOG, ARI — all computed offline |
 | Keyword Extraction | TF-IDF keywords + RAKE multi-word keyphrases |
 | Extractive Summary | Top N most informative sentences |

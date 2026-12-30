@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- Average VADER scores per sentence so long reports do not saturate compound sentiment; retain existing label/confidence thresholds and report optional TextBlob scores separately (#30, #29).
+
 ---
 
 ## [1.1.1] — 2026-12-30

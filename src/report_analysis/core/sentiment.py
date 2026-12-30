@@ -1,15 +1,17 @@
 """
 Sentiment analysis module.
 
-Uses VADER (rule-based, great for short text & news) as primary engine,
-and TextBlob (pattern-based) as a secondary signal. Both scores are
-combined into a final ensemble label with confidence.
+Uses mean per-sentence VADER scores for the label and confidence.
+Optional TextBlob polarity and subjectivity are reported separately.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from statistics import fmean
 from typing import Optional
+
+from report_analysis.core.sentences import split_sentences
 
 
 def _ensure_vader():
@@ -48,7 +50,11 @@ class SentimentResult:
 
 def analyze_sentiment(text: str) -> SentimentResult:
     """
-    Analyze the sentiment of a given text.
+    Analyze text using equally weighted per-sentence VADER scores.
+
+    Averaging sentences avoids saturating the compound score as a report grows.
+    Label and confidence thresholds apply to the mean compound score; TextBlob
+    remains an independent, optional whole-document signal.
 
     Args:
         text: The input text to analyze.
@@ -72,7 +78,11 @@ def analyze_sentiment(text: str) -> SentimentResult:
     from nltk.sentiment import SentimentIntensityAnalyzer
 
     sia = SentimentIntensityAnalyzer()
-    scores = sia.polarity_scores(text)
+    sentence_scores = [sia.polarity_scores(sentence) for sentence in split_sentences(text)]
+    scores = {
+        key: fmean(score[key] for score in sentence_scores)
+        for key in ("compound", "pos", "neg", "neu")
+    }
 
     compound = scores["compound"]
     pos = scores["pos"]
