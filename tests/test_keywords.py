@@ -1,5 +1,4 @@
 """Tests for keyword extraction module."""
-import pytest
 from report_analysis.core.keywords import extract_keywords
 
 TEXT = (

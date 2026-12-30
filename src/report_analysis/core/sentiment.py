@@ -8,8 +8,6 @@ combined into a final ensemble label with confidence.
 
 from __future__ import annotations
 
-import os
-import sys
 from dataclasses import dataclass
 from typing import Optional
 
