@@ -73,6 +73,9 @@ def summarize(text: str, num_sentences: int = 5) -> SummaryResult:
         >>> result = summarize(long_text, num_sentences=3)
         >>> print(result.text)
     """
+    if num_sentences < 1:
+        raise ValueError("num_sentences must be at least 1")
+
     sentences = _split_sentences(text)
     original_count = len(sentences)
 
